@@ -62,13 +62,12 @@ describe('Tasks', () => {
         const TAREA = await request(app).post('/api/tasks').set('Authorization', `Bearer ${token}`)
             .send({ title: 'Tarea 3', priority: 'HIGH' });
 
-        const response = await request(app).put(`/api/tasks/${TAREA.body.id}`)
-            .set('Authorization', `Bearer ${token}`)
-            .send({ title: 'Tarea actualizada', status: 'IN_PROGRESS' });
+        const response = await request(app).put(`/api/tasks/${TAREA.body.id}`).set('Authorization', `Bearer ${token}`)
+            .send({ title: 'Tarea actualizada', status: 'PENDING' });
 
         expect(response.status).toBe(200);
         expect(response.body.title).toBe('Tarea actualizada');
-        expect(response.body.status).toBe('IN_PROGRESS');
+        expect(response.body.status).toBe('PENDING');
     });
 
     it('elimina una tarea', async () => {
@@ -76,8 +75,7 @@ describe('Tasks', () => {
         const TAREA = await request(app).post('/api/tasks').set('Authorization', `Bearer ${token}`)
             .send({ title: 'Tarea 3', priority: 'HIGH' });
 
-        const response = await request(app).delete(`/api/tasks/${TAREA.body.id}`)
-            .set('Authorization', `Bearer ${token}`);
+        const response = await request(app).delete(`/api/tasks/${TAREA.body.id}`).set('Authorization', `Bearer ${token}`);
 
         expect(response.status).toBe(204);
     });

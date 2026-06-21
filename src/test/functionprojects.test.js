@@ -10,8 +10,7 @@ beforeEach(async () => {
     await prisma.project.deleteMany();
     await prisma.user.deleteMany();
 
-    const res = await request(app).post('/api/auth/register')
-        .send({ name: 'Test', email: 'test@test.com', password: 'password123' });
+    const res = await request(app).post('/api/auth/register').send({ name: 'Test', email: 'test@test.com', password: 'password123' });
     token = res.body.token;
 });
 
@@ -22,8 +21,7 @@ afterAll(async () => {
 describe('Projects', () => {
 
     it('crea un proyecto', async () => {
-        const res = await request(app).post('/api/projects')
-            .set('Authorization', `Bearer ${token}`)
+        const res = await request(app).post('/api/projects').set('Authorization', `Bearer ${token}`)
             .send({ name: 'Proyecto 1', description: 'Descripción de prueba' });
 
         expect(res.status).toBe(201);
@@ -32,8 +30,7 @@ describe('Projects', () => {
     });
 
     it('obtiene todos los proyectos', async () => {
-        await request(app).post('/api/projects')
-            .set('Authorization', `Bearer ${token}`)
+        await request(app).post('/api/projects').set('Authorization', `Bearer ${token}`)
             .send({ name: 'Proyecto 1', description: 'Descripción' });
 
         const res = await request(app).get('/api/projects')
@@ -45,8 +42,7 @@ describe('Projects', () => {
     });
 
     it('obtiene un proyecto por id', async () => {
-        const proyecto = await request(app).post('/api/projects')
-            .set('Authorization', `Bearer ${token}`)
+        const proyecto = await request(app).post('/api/projects').set('Authorization', `Bearer ${token}`)
             .send({ name: 'Proyecto 1', description: 'Descripción' });
 
         const res = await request(app).get(`/api/projects/${proyecto.body.id}`)
@@ -58,12 +54,10 @@ describe('Projects', () => {
     });
 
     it('actualiza un proyecto', async () => {
-        const proyecto = await request(app).post('/api/projects')
-            .set('Authorization', `Bearer ${token}`)
+        const proyecto = await request(app).post('/api/projects').set('Authorization', `Bearer ${token}`)
             .send({ name: 'Proyecto 1', description: 'Descripción' });
 
-        const res = await request(app).put(`/api/projects/${proyecto.body.id}`)
-            .set('Authorization', `Bearer ${token}`)
+        const res = await request(app).put(`/api/projects/${proyecto.body.id}`).set('Authorization', `Bearer ${token}`)
             .send({ name: 'Proyecto actualizado' });
 
         expect(res.status).toBe(200);
@@ -71,12 +65,10 @@ describe('Projects', () => {
     });
 
     it('elimina un proyecto', async () => {
-        const proyecto = await request(app).post('/api/projects')
-            .set('Authorization', `Bearer ${token}`)
+        const proyecto = await request(app).post('/api/projects').set('Authorization', `Bearer ${token}`)
             .send({ name: 'Proyecto 1', description: 'Descripción' });
 
-        const res = await request(app).delete(`/api/projects/${proyecto.body.id}`)
-            .set('Authorization', `Bearer ${token}`);
+        const res = await request(app).delete(`/api/projects/${proyecto.body.id}`).set('Authorization', `Bearer ${token}`);
 
         expect(res.status).toBe(204);
     });
